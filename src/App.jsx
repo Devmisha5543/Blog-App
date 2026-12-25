@@ -6,7 +6,6 @@ import PostDetail from "./pages/PostDetail";
 import NewPost from "./pages/NewPost";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
-import "./App.css";
 
 function App() {
   const [posts, setPosts] = useState([]);
@@ -41,9 +40,9 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <div className="app-shell">
         <Navbar dark={dark} onToggle={() => setDark((current) => !current)} />
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <main className="page-shell">
           <Routes>
             <Route path="/" element={<Home posts={posts} loading={loading} error={error} />} />
             <Route path="/posts/:id" element={<PostDetail posts={posts} loading={loading} />} />
